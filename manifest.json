@@ -28,17 +28,18 @@
       "name": "Vega Portal Analiz",
       "short_name": "Vega",
       "description": "Vega Portal dosyalarını analiz et",
-      "url": "./analiz.html?portal=vega",
+      "url": "./index.html?portal=vega",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "EDM Portal Analiz",
       "short_name": "EDM",
       "description": "EDM Portal dosyalarını analiz et",
-      "url": "./analiz.html?portal=edm",
+      "url": "./index.html?portal=edm",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
+
 
 
