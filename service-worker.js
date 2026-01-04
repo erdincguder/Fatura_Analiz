@@ -1,7 +1,7 @@
 // Service Worker for Fatura Analiz Dashboard
 const CACHE_NAME = 'fatura-analiz-v1';
 const urlsToCache = [
-  './analiz.html',
+  './index.html',
   './manifest.json',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js',
@@ -76,10 +76,11 @@ self.addEventListener('fetch', (event) => {
         }).catch(() => {
           // If fetch fails and it's a navigation request, return offline page
           if (event.request.mode === 'navigate') {
-            return caches.match('./analiz.html');
+            return caches.match('./index.html');
           }
         });
       })
   );
 });
+
 
