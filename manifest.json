@@ -2,7 +2,7 @@
   "name": "Fatura Analiz Dashboard AI",
   "short_name": "Fatura Analiz",
   "description": "Excel dosyalarını karşılaştırın, eşleştirin ve analiz edin. Vega Portal ve EDM Portal fatura analizi.",
-  "start_url": "./analiz.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f5f7fa",
   "theme_color": "#4361ee",
@@ -40,4 +40,5 @@
     }
   ]
 }
+
 
