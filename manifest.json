@@ -1,0 +1,43 @@
+{
+  "name": "Fatura Analiz Dashboard AI",
+  "short_name": "Fatura Analiz",
+  "description": "Excel dosyalarını karşılaştırın, eşleştirin ve analiz edin. Vega Portal ve EDM Portal fatura analizi.",
+  "start_url": "./analiz.html",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#4361ee",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity", "finance"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Vega Portal Analiz",
+      "short_name": "Vega",
+      "description": "Vega Portal dosyalarını analiz et",
+      "url": "./analiz.html?portal=vega",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "EDM Portal Analiz",
+      "short_name": "EDM",
+      "description": "EDM Portal dosyalarını analiz et",
+      "url": "./analiz.html?portal=edm",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
+

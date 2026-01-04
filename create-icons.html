@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator - Fatura Analiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        canvas {
+            border: 2px solid #ddd;
+            margin: 20px 0;
+            display: block;
+        }
+        button {
+            background: #4361ee;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #3a56d4;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 PWA Icon Generator</h1>
+        <p>Bu sayfa, Fatura Analiz uygulaması için gerekli icon dosyalarını oluşturur.</p>
+        
+        <div class="info">
+            <strong>Kullanım:</strong>
+            <ol>
+                <li>Aşağıdaki butonlara tıklayarak icon'ları oluşturun</li>
+                <li>İndirilen dosyaları (icon-192.png ve icon-512.png) ana dizine kaydedin</li>
+                <li>Uygulama artık PWA olarak yüklenebilir!</li>
+            </ol>
+        </div>
+
+        <canvas id="icon192" width="192" height="192"></canvas>
+        <button onclick="downloadIcon(192)">192x192 İndir</button>
+
+        <canvas id="icon512" width="512" height="512"></canvas>
+        <button onclick="downloadIcon(512)">512x512 İndir</button>
+
+        <div class="info">
+            <strong>Not:</strong> İkonlar basit bir tasarımla oluşturulmuştur. 
+            İsterseniz kendi logo/ikonunuzu kullanabilirsiniz. 
+            Dosya isimleri <code>icon-192.png</code> ve <code>icon-512.png</code> olmalıdır.
+        </div>
+    </div>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#4361ee');
+            gradient.addColorStop(1, '#3a56d4');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Rounded corners
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            const radius = size * 0.2;
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Icon - Excel/Chart symbol
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('📊', size / 2, size / 2 - size * 0.1);
+            
+            // Text
+            ctx.font = `bold ${size * 0.15}px Arial`;
+            ctx.fillText('FATURA', size / 2, size / 2 + size * 0.15);
+            ctx.font = `${size * 0.1}px Arial`;
+            ctx.fillText('ANALİZ', size / 2, size / 2 + size * 0.28);
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`icon${size}`);
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon-${size}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Draw icons on load
+        window.addEventListener('load', () => {
+            drawIcon(document.getElementById('icon192'), 192);
+            drawIcon(document.getElementById('icon512'), 512);
+        });
+    </script>
+</body>
+</html>
+
